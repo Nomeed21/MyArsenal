@@ -1,48 +1,69 @@
-﻿# MyArsenal requirements
+# MyArsenal requirements
 
-Draft for v0.1 · [Project overview](README.md) · [Dashboard mockup](image-1.png)
+**Draft for v0.1** · [Project overview](README.md) · [Figma dashboard](image-1.png)
 
-## Goal and scope
+## 1. Goal and scope
 
-The first release serves the person maintaining their own dashboard. In one visit, they should be able to record a skill, add evidence if they have it, and log a habit. After a week, they should be able to tell which scheduled sessions they completed by looking at their habit history.
+- **Primary user** — People who wants to track their skills and habits with documentation and portfolio maker
+- **What should they be able to do in one visit?** — There are two users that can visit the sites which are the viewers and the owner. A viewer can see the skills and habits the owner makes public. An owner can list all their existing skills and habits with an option to provide proof or evidence that they have such skills or habits. 
+- **How will you know the app helped after a week?** — The system have a roadmap feature indicating steps to earned a certain skills. If a user keep having new skills through using it, it will prove that it's helpful.
 
-| Planned for v0.1 | Later releases |
+| First release | Save for later |
 | --- | --- |
-| Personal dashboard, skill cards, habit check-ins, progress calendar, browser storage | Custom learning roadmaps, detailed documentation, automatic profile summaries, cloud storage, résumé builder, public portfolio showing entries the owner chooses to share |
+| Dashboard, skill management, habit check-ins, visible progress, local saving | Detailed documentation, custom roadmaps, resume builder, public portfolio |
 
-## Dashboard
+## 2. Dashboard
 
-The owner writes a short introduction and enters short- and long-term career goals. Below the profile, separate carousels show skills and habits. Each section has its own add action, including when the section is empty. Returning owners see their saved cards and check-ins.
+| Situation | What the user sees or can do |
+| --- | --- |
+| First visit with no entries | Empty Field  below skills and habits: "Add a new skills/habits +" |
+| Returning visit with saved entries | Continue roadmap(if existing). Existing skills |
+| Select **Add an entry** | Input name, description, and optional documentation/proof |
+| Open a skill card by mouse, keyboard, or touch | See description with a small pop-up while hovering and if clicked, will direct to documentaiton |
+| Complete a habit/skill | will be included on the list |
 
-Hovering over a skill card previews its description. Clicking, tapping, or activating the card with a keyboard opens its details and any attached evidence. The dashboard calculates the skill count from the current cards.
+Which profile details and goals does the user enter? Which counts or summaries does the app calculate?
 
-## Skills
+details about how they want to describe themselves, and their short and long term goals for their career. The summaries will be developed on later version but the purpose of it is to summarize the existing skills and habits to provide a brief description on the user.
 
-Each skill requires a name and a description. The owner decides when to list it as a current skill and sets their own proficiency. They can add a screenshot or photo as evidence, update the card, or delete it. Deleting a skill also removes the evidence saved with that card. A future roadmap will let the owner break a skill they want to learn into steps and document their progress as they finish them.
+## 3. Skills
 
-## Habits and progress
+- **Required and optional fields** — Required fields are the name of the skills and its description. Documentation and proof are optional
+- **How to distinguish a current skill from a learning goal** — The user should have a confidence when entering a current skill for this to be effective and when they think they'll still not ready they can use the roadmap tab 
+- **Who sets proficiency and when it changes** — Users (AI is optional)
+- **What counts as evidence and whether it is required** — Proof like screenshot and pictures it is optional but highly recommended
+- **What happens to linked evidence when a skill is deleted** — It will also get deleted
 
-Each habit requires a name and a description. The owner sets a minimum for a completed session, such as ten minutes of bass practice. They can optionally choose practice days or attach evidence.
+## 4. Habits and progress
 
-- Record at most one completion per habit per local calendar day. The owner can add, correct, or undo a check-in for today or an earlier date.
-- Show one calendar square per day for each habit. Distinguish completed sessions, scheduled days without a check-in, and unscheduled days. Opening a square shows its date and status.
-- For scheduled habits, show how many scheduled sessions the owner completed out of those due that week. For habits without a schedule, show the logged dates. The banner below the profile can suggest a habit with a missed session.
+- **Required and optional fields** — Required fields are the name of the skills and its description. Documentation and proof are optional. There is also an optional field to set like days per week on doing the habits. 
+- **Supported schedules** — Github like where there is boxes of consistencies for every habit when you hover on it
+- **What counts as a completion and when a new day starts** — The user will set a minimum and if they reach that minimum it will be considered as a completion and a new day starts at the next day. The user can also edit past days if ever they can''t update it but still did.
+- **How to correct an accidental check-in** — The user can freely edit EVERYTHING in the app.
+- **How to calculate and display consistency** — Github like
 
-**Example.** Bass practice is scheduled for Monday, Wednesday, and Friday. By Sunday, the owner has logged Monday and Friday. The weekly summary reads **2 of 3 scheduled sessions completed**. Wednesday shows a missed session and Sunday shows an unscheduled day. Adding a check-in for Wednesday updates the summary to **3 of 3**.
+**Try your rule.** A user schedules bass practice for Monday, Wednesday, and Friday. They practice on Monday and Friday. What should the dashboard show on Sunday?
 
-## Saving and validation
+Since the user did not schedule the bass practice, it will have a default banner on the top below the about self banner. The default banner contains suggestions on what to do like existing roadmaps or habits that did not get logged based on the minimum.
 
-Save entries, evidence, and habit history in the current browser so they survive a refresh. Identify any missing required field before saving. Warn the owner if an entry name is already in use. If a local save fails, show the failure, keep the edit available, and let the owner retry.
+## 5. Saving and validation
 
-## Acceptance checklist
+| Decision | Expected behavior |
+| --- | --- |
+| Where entries are stored and what survives a refresh | entries are stored in a cloud database but for now it saves locally |
+| A required field is blank | indicate it |
+| An entry has the same name as an existing one | Notify users that a duplicate is found |
+| The app cannot save a change | retry and save on the browser locally |
 
-Use these checks when a working implementation is available.
+## 6. Acceptance tests
 
-- [ ] Add Python as the first skill. One card appears and the skill count changes from 0 to 1.
-- [ ] Rename Python. The same card updates and the count stays at 1.
-- [ ] Delete the only skill. Its saved evidence is removed, the count returns to 0, and the add action is visible in the empty section.
-- [ ] Open skill details using only a keyboard, then by tapping the card on a phone.
-- [ ] Mark the same habit complete twice on the same date. Only one completion counts.
-- [ ] Undo today's check-in. Yesterday's record stays unchanged.
-- [ ] Reproduce the bass practice example. The summary changes from 2 of 3 to 3 of 3 after the Wednesday correction.
-- [ ] Refresh the page. Saved skills, their evidence, and habit history are still available.
+Check each box only after verifying the behavior in the app.
+
+- [ ] Starting with no skills, I add Python. One card appears and the skill count changes from 0 to 1.
+- [ ] I rename Python. The same card updates and the count stays at 1.
+- [ ] I delete my only skill. The count returns to 0 and the empty state appears.
+- [ ] I mark a daily habit complete twice on the same day. Only one completion counts.
+- [ ] I undo today's check-in. Yesterday's record stays unchanged.
+- [ ] I refresh the page. My saved skills and habit history are still visible.
+- [ ] I can open skill details using only a keyboard and also by tapping on a ph
+- [ ] Given TBD, when I do TBD, I see TBD.
